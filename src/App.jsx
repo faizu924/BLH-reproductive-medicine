@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Topbar, BottomHeader, Route } from './components/Topbar';
+import { Topbar, BottomHeader } from './components/Topbar';
 import { DashboardPage } from './pages/DashboardPage';
 import { PatientsPage } from './pages/PatientsPage';
 import { AddPatientPage } from './pages/AddPatientPage';
@@ -13,8 +13,8 @@ import {
 } from './pages/DepartmentModulesPages';
 
 export function App() {
-  const [route, setRoute] = useState<Route>('dashboard');
-  const [toast, setToast] = useState<string | null>(null);
+  const [route, setRoute] = useState('dashboard');
+  const [toast, setToast] = useState(null);
   const [scrolledDown, setScrolledDown] = useState(false);
   const lastScrollY = useRef(0);
 
@@ -32,13 +32,13 @@ export function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const showToast = (msg: string) => {
+  const showToast = (msg) => {
     setToast(msg);
-    window.clearTimeout((window as unknown as { _t?: number })._t);
-    (window as unknown as { _t?: number })._t = window.setTimeout(() => setToast(null), 2600);
+    window.clearTimeout(window._t);
+    window._t = window.setTimeout(() => setToast(null), 2600);
   };
 
-  const navigate = (nextRoute: Route) => {
+  const navigate = (nextRoute) => {
     setRoute(nextRoute);
     setScrolledDown(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });

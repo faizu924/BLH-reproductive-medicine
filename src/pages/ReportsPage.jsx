@@ -2,15 +2,9 @@ import React from 'react';
 import { BarChart3, Users, FlaskConical, FileText, Heart, CalendarCheck, Printer } from 'lucide-react';
 import { DATA } from '../data';
 import { TypeBadge } from '../components/Badges';
-import { Route } from '../components/Topbar';
 
-interface Props {
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
-
-export const ReportsPage: React.FC<Props> = ({ onNavigate, onToast }) => {
-  const renderReportList = (items: string[]) =>
+export const ReportsPage = ({ onNavigate, onToast }) => {
+  const renderReportList = (items) =>
     items.map((item) => (
       <div className="report-link-item" key={item} onClick={() => onToast(`Opening ${item}`)}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: 12.5 }}>

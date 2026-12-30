@@ -4,29 +4,7 @@ import {
   BedDouble, FileText, Scan, FlaskConical, BarChart3, Bell, LogOut
 } from 'lucide-react';
 
-export type Route =
-  | 'dashboard'
-  | 'patients'
-  | 'add-patient'
-  | 'fertility-assessment'
-  | 'investigations'
-  | 'treatments'
-  | 'appointments'
-  | 'followups'
-  | 'reports'
-  | 'opd'
-  | 'ipd'
-  | 'billings'
-  | 'radiology'
-  | 'laboratory';
-
-interface TopbarProps {
-  currentRoute: Route;
-  onNavigate: (route: Route) => void;
-  hidden?: boolean;
-}
-
-export const NAV_ITEMS: { route: Route; label: string; icon: React.ReactNode }[] = [
+export const NAV_ITEMS = [
   { route: 'dashboard', label: 'Dashboard', icon: <LayoutGrid size={15} /> },
   { route: 'patients', label: 'Patient Management', icon: <Users size={15} /> },
   { route: 'appointments', label: 'Appointments', icon: <Calendar size={15} /> },
@@ -39,7 +17,7 @@ export const NAV_ITEMS: { route: Route; label: string; icon: React.ReactNode }[]
   { route: 'reports', label: 'Reports', icon: <BarChart3 size={15} /> },
 ];
 
-export const Topbar: React.FC<TopbarProps> = ({ currentRoute, onNavigate, hidden }) => {
+export const Topbar = ({ currentRoute, onNavigate, hidden }) => {
   const activeTab =
     ['add-patient', 'fertility-assessment', 'investigations', 'treatments'].includes(currentRoute)
       ? 'patients'
@@ -84,11 +62,7 @@ export const Topbar: React.FC<TopbarProps> = ({ currentRoute, onNavigate, hidden
   );
 };
 
-export const BottomHeader: React.FC<{ currentRoute: Route; onNavigate: (route: Route) => void; visible: boolean }> = ({
-  currentRoute,
-  onNavigate,
-  visible,
-}) => {
+export const BottomHeader = ({ currentRoute, onNavigate, visible }) => {
   const activeTab =
     ['add-patient', 'fertility-assessment', 'investigations', 'treatments'].includes(currentRoute)
       ? 'patients'

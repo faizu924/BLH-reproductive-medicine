@@ -1,14 +1,8 @@
 import React from 'react';
 import { Users, UserCheck, Stethoscope } from 'lucide-react';
 import { StatusBadge, TypeBadge } from '../components/Badges';
-import { Route } from '../components/Topbar';
 
-interface Props {
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
-
-export const FertilityAssessmentPage: React.FC<Props> = ({ onNavigate, onToast }) => (
+export const FertilityAssessmentPage = ({ onNavigate, onToast }) => (
   <>
     <div className="sub-breadcrumb-row">
       <button className="back-pill" onClick={() => onNavigate('patients')}>← Reproductive Medicine</button>

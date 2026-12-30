@@ -1,14 +1,8 @@
 import React, { useState } from 'react';
 import { Users, UserCheck, Heart, Stethoscope, FileText } from 'lucide-react';
-import { Route } from '../components/Topbar';
 
-interface Props {
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
-
-export const AddPatientPage: React.FC<Props> = ({ onNavigate, onToast }) => {
-  const [openAcc, setOpenAcc] = useState<string | null>(null);
+export const AddPatientPage = ({ onNavigate, onToast }) => {
+  const [openAcc, setOpenAcc] = useState(null);
 
   return (
     <>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const STATUS_MAP: Record<string, string> = {
+const STATUS_MAP = {
   Completed: 'badge-green',
   Confirmed: 'badge-green',
   Active: 'badge-green',
@@ -21,7 +21,7 @@ const STATUS_MAP: Record<string, string> = {
   Overdue: 'badge-red',
 };
 
-const TYPE_MAP: Record<string, string> = {
+const TYPE_MAP = {
   IVF: 'badge-purple',
   IUI: 'badge-green',
   ICSI: 'badge-green',
@@ -43,10 +43,10 @@ const TYPE_MAP: Record<string, string> = {
   Patient: 'badge-blue',
 };
 
-export const StatusBadge: React.FC<{ status: string }> = ({ status }) => (
+export const StatusBadge = ({ status }) => (
   <span className={`badge ${STATUS_MAP[status] || 'badge-blue'}`}>{status}</span>
 );
 
-export const TypeBadge: React.FC<{ type: string }> = ({ type }) => (
+export const TypeBadge = ({ type }) => (
   <span className={`badge ${TYPE_MAP[type] || 'badge-blue'}`}>{type}</span>
 );

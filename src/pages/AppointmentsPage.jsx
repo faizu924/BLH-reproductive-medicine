@@ -2,15 +2,8 @@ import React from 'react';
 import { Calendar, CalendarCheck, Plus, UserCheck, Eye, Users } from 'lucide-react';
 import { DATA } from '../data';
 import { StatusBadge, TypeBadge } from '../components/Badges';
-import { Route } from '../components/Topbar';
 
-interface Props {
-  activeTab: 'appointments' | 'followups';
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
-
-export const AppointmentsPage: React.FC<Props> = ({ activeTab, onNavigate, onToast }) => (
+export const AppointmentsPage = ({ activeTab, onNavigate, onToast }) => (
   <>
     <div className="sub-breadcrumb-row">
       <button className="back-pill" onClick={() => onNavigate('dashboard')}>← Reproductive Medicine</button>

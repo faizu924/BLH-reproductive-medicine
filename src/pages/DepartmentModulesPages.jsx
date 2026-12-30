@@ -4,15 +4,9 @@ import {
 } from 'lucide-react';
 import { DATA } from '../data';
 import { StatusBadge, TypeBadge } from '../components/Badges';
-import { Route } from '../components/Topbar';
-
-interface Props {
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
 
 /* 1. FOLLOW-UPS PAGE */
-export const FollowupsPage: React.FC<Props> = ({ onNavigate, onToast }) => (
+export const FollowupsPage = ({ onNavigate, onToast }) => (
   <>
     <div className="sub-breadcrumb-row">
       <button className="back-pill" onClick={() => onNavigate('dashboard')}>← Reproductive Medicine</button>
@@ -73,7 +67,7 @@ export const FollowupsPage: React.FC<Props> = ({ onNavigate, onToast }) => (
 );
 
 /* 2. OPD PAGE */
-export const OpdPage: React.FC<Props> = ({ onNavigate, onToast }) => {
+export const OpdPage = ({ onNavigate, onToast }) => {
   const opdQueue = [
     { token: 'OPD-101', uhid: 'UHID-001245', patient: 'Mrs. Lavanya P', doctor: 'Dr. Aravind', visitType: 'IVF Cycle Monitoring', bp: '110/70', weight: '58 kg', status: 'Completed' },
     { token: 'OPD-102', uhid: 'UHID-001244', patient: 'Mrs. Monisha A', doctor: 'Dr. Sanjay', visitType: 'Follicular Scan Review', bp: '118/76', weight: '62 kg', status: 'In Progress' },
@@ -142,7 +136,7 @@ export const OpdPage: React.FC<Props> = ({ onNavigate, onToast }) => {
 };
 
 /* 3. IPD PAGE */
-export const IpdPage: React.FC<Props> = ({ onNavigate, onToast }) => {
+export const IpdPage = ({ onNavigate, onToast }) => {
   const ipdList = [
     { admId: 'IPD-2041', uhid: 'UHID-001245', patient: 'Mrs. Lavanya P', ward: 'IVF Recovery – Bed 02', procedure: 'Ovum Pick-Up (OPU)', doctor: 'Dr. Aravind', admDate: '21 Dec 2026', status: 'Ongoing' },
     { admId: 'IPD-2040', uhid: 'UHID-001243', patient: 'Mrs. Divya R', ward: 'Daycare Suite – Bed 04', procedure: 'Embryo Transfer (ET)', doctor: 'Dr. Aravind', admDate: '21 Dec 2026', status: 'Completed' },
@@ -210,7 +204,7 @@ export const IpdPage: React.FC<Props> = ({ onNavigate, onToast }) => {
 };
 
 /* 4. BILLINGS PAGE */
-export const BillingsPage: React.FC<Props> = ({ onNavigate, onToast }) => {
+export const BillingsPage = ({ onNavigate, onToast }) => {
   const invoices = [
     { inv: 'INV-2026-0891', uhid: 'UHID-001245', patient: 'Mrs. Lavanya P', service: 'IVF Cycle Package (Phase 1)', amount: '₹1,50,000', paid: '₹1,00,000', date: '21 Dec 2026', status: 'Pending' },
     { inv: 'INV-2026-0890', uhid: 'UHID-001244', patient: 'Mrs. Monisha A', service: 'IUI Procedure + Follicular Scan', amount: '₹18,500', paid: '₹18,500', date: '21 Dec 2026', status: 'Completed' },
@@ -278,7 +272,7 @@ export const BillingsPage: React.FC<Props> = ({ onNavigate, onToast }) => {
 };
 
 /* 5. RADIOLOGY PAGE */
-export const RadiologyPage: React.FC<Props> = ({ onNavigate, onToast }) => {
+export const RadiologyPage = ({ onNavigate, onToast }) => {
   const scans = [
     { id: 'RAD-501', uhid: 'UHID-001245', patient: 'Mrs. Lavanya P', scan: 'Follicular Study (Day 10)', doctor: 'Dr. Aravind', date: '21 Dec 2026', findings: 'Lead follicle 18mm (Rt Ovary)', status: 'Completed' },
     { id: 'RAD-502', uhid: 'UHID-001244', patient: 'Mrs. Monisha A', scan: 'TVS Pelvic Ultrasound', doctor: 'Dr. Sanjay', date: '21 Dec 2026', findings: 'Endometrium 8.5mm trilaminar', status: 'Reviewed' },

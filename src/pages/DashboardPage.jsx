@@ -5,14 +5,8 @@ import {
 } from 'lucide-react';
 import { DATA } from '../data';
 import { StatusBadge, TypeBadge } from '../components/Badges';
-import { Route } from '../components/Topbar';
 
-interface Props {
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
-
-export const DashboardPage: React.FC<Props> = ({ onNavigate, onToast }) => (
+export const DashboardPage = ({ onNavigate, onToast }) => (
   <>
     <div className="sub-breadcrumb-row">
       <button className="back-link" onClick={() => onToast('All Departments view')}>← All Departments</button>

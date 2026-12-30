@@ -2,14 +2,8 @@ import React from 'react';
 import { FlaskConical, Plus, Download, Printer, Search, Filter, Scan, Stethoscope, Heart, Eye } from 'lucide-react';
 import { DATA } from '../data';
 import { StatusBadge, TypeBadge } from '../components/Badges';
-import { Route } from '../components/Topbar';
 
-interface Props {
-  onNavigate: (r: Route) => void;
-  onToast: (msg: string) => void;
-}
-
-export const InvestigationsPage: React.FC<Props> = ({ onNavigate, onToast }) => (
+export const InvestigationsPage = ({ onNavigate, onToast }) => (
   <>
     <div className="sub-breadcrumb-row">
       <button className="back-pill" onClick={() => onNavigate('dashboard')}>← Reproductive Medicine</button>
