@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   LayoutGrid, Users, Calendar, CalendarCheck, UserCheck,
-  BedDouble, FileText, Scan, FlaskConical, BarChart3, Bell, LogOut
+  BedDouble, FileText, Scan, FlaskConical, BarChart3, Bell, LogOut, Menu, X
 } from 'lucide-react';
 
 export const NAV_ITEMS = [
@@ -18,16 +18,35 @@ export const NAV_ITEMS = [
 ];
 
 export const Topbar = ({ currentRoute, onNavigate, hidden }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const activeTab =
     ['add-patient', 'fertility-assessment', 'investigations', 'treatments'].includes(currentRoute)
       ? 'patients'
       : currentRoute;
 
+  const handleMobileNavigate = (route) => {
+    onNavigate(route);
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <header className={`topbar ${hidden ? 'topbar--hidden' : ''}`}>
-      <div className="brand" onClick={() => onNavigate('dashboard')}>
-        <img src="/bloomlife-logo.png" alt="BloomLife Hospital" className="brand-logo-img" />
-      </div>
+    <>
+      <header className={`topbar ${hidden ? 'topbar--hidden' : ''}`}>
+        <div className="topbar-left">
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <div className="brand" onClick={() => handleMobileNavigate('dashboard')}>
+            <img src="/bloomlife-logo.png" alt="BloomLife Hospital" className="brand-logo-img" />
+          </div>
+        </div>
 
       <nav className="nav-pill-group">
         {NAV_ITEMS.map((item) => (
@@ -59,6 +78,31 @@ export const Topbar = ({ currentRoute, onNavigate, hidden }) => {
         </button>
       </div>
     </header>
+
+    {mobileMenuOpen && (
+      <div className="mobile-nav-backdrop" onClick={() => setMobileMenuOpen(false)}>
+        <nav
+          className="mobile-nav-drawer"
+          aria-label="Mobile Navigation"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="mobile-nav-list">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.route}
+                type="button"
+                className={`mobile-nav-item ${activeTab === item.route ? 'active' : ''}`}
+                onClick={() => handleMobileNavigate(item.route)}
+              >
+                <span className="nav-icon">{item.icon}</span>
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
+    )}
+    </>
   );
 };
 
