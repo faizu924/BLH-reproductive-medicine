@@ -45,6 +45,7 @@ export const Topbar = ({ currentRoute, onNavigate, hidden }) => {
           </button>
           <div className="brand" onClick={() => handleMobileNavigate('dashboard')}>
             <img src="/bloomlife-logo.png" alt="BloomLife Hospital" className="brand-logo-img" />
+            <span className="brand-sub">Reproductive Medicine</span>
           </div>
         </div>
 
